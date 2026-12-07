@@ -13,6 +13,8 @@ jobs:
     permissions:
       contents: write
     with:
+      # The no-gaming keymap shares the physical layout of eyelash_sofle.
+      draw_args: "eyelash_sofle_nogaming:'-j config/eyelash_sofle.json'"
       commit_message: "[Draw] ${{ github.event.head_commit.message }}"
       destination: "commit"
       fail_on_error: ${{ fromJSON(true) }}
