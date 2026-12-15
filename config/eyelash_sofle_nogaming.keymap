@@ -77,6 +77,12 @@
         bindings = <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUI>;
     };
 
+    rgbs_encoder: rgbs_encoder {
+        compatible = "zmk,behavior-sensor-rotate";
+        #sensor-binding-cells = <0>;
+        bindings = <&rgb_ug RGB_SAI>, <&rgb_ug RGB_SAD>;
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -98,12 +104,25 @@
 &kp GRAVE        &kp F1  &kp F2  &kp F3        &kp F4        &kp F5    &trans      &kp F6  &kp F7     &kp F8          &kp F9          &kp F10          &trans
 &trans           &trans  &trans  &kp LS(LBKT)  &kp LS(RBKT)  &trans    &trans      &trans  &kp PLUS   &kp MINUS       &trans          &trans           &trans
 &trans           &trans  &trans  &kp LBKT      &kp RBKT      &trans    &trans      &trans  &kp EQUAL  &kp UNDER       &trans          &trans           &trans
-&trans           &trans  &trans  &trans        &trans        &trans    &trans      &trans  &trans     &kp UP_ARROW    &trans          &trans           &trans
+&trans           &trans  &trans  &trans        &trans        &trans    &trans      &trans  &trans     &kp UP_ARROW    &trans          &trans           &to 2
 &rgb_ug RGB_EFF  &trans  &trans  &trans        &trans        &trans    &bt BT_CLR  &trans  &trans     &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW
             >;
 
             display-name = "symbol";
             sensor-bindings = <&rgbh_encoder>;
+        };
+
+        layer_2 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &to 0
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            sensor-bindings = <&rgbs_encoder>;
+            display-name = "sat";
         };
     };
 };

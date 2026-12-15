@@ -77,6 +77,12 @@
         bindings = <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUI>;
     };
 
+    rgbs_encoder: rgbs_encoder {
+        compatible = "zmk,behavior-sensor-rotate";
+        #sensor-binding-cells = <0>;
+        bindings = <&rgb_ug RGB_SAI>, <&rgb_ug RGB_SAD>;
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -115,7 +121,7 @@
 &trans      &trans  &trans  &trans  &kp SPACE  &trans    &trans  &trans  &trans  &trans        &trans  &trans
             >;
 
-            sensor-bindings = <&rgb_encoder>;
+            sensor-bindings = <&rgbs_encoder>;
             display-name = "gaming";
         };
     };
