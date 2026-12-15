@@ -89,7 +89,7 @@
 &rgb_ug RGB_TOG  &kp LCTRL     &kp LALT   &kp ESC       &kp LSHIFT  &mo 1     &bt BT_NXT       &kp ENTER  &kp SPACE  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW
             >;
 
-            sensor-bindings = <&rgbh_encoder>;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
             display-name = "default";
         };
 
@@ -103,7 +103,7 @@
             >;
 
             display-name = "symbol";
-            sensor-bindings = <&scroll_encoder>;
+            sensor-bindings = <&rgbh_encoder>;
         };
     };
 };
